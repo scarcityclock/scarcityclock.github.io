@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Support &amp; license recovery — Scarcity Clock</title>
-  <meta name="description" content="Get help with Scarcity Clock: recover a lost PRO license key, activate your key in the app, or contact support directly.">
+  <meta name="description" content="Get help with Scarcity Clock: recover a lost PRO license key, activate your key in the app, or contact support by email.">
   <meta name="theme-color" content="#08070b">
-  <link rel="canonical" href="https://shoryagaur.github.io/support">
+  <link rel="canonical" href="https://scarcityclock.github.io/support">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Scarcity Clock">
   <meta property="og:title" content="Support — Scarcity Clock">
   <meta property="og:description" content="Recover a lost license key, activate PRO in the app, or contact support.">
-  <meta property="og:url" content="https://shoryagaur.github.io/support">
-  <meta property="og:image" content="https://shoryagaur.github.io/assets/img/og.png">
+  <meta property="og:url" content="https://scarcityclock.github.io/support">
+  <meta property="og:image" content="https://scarcityclock.github.io/assets/img/og.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/logo-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -62,8 +62,8 @@
         <article class="support-card">
           <span>EMAIL &middot; BEST FOR ORDERS</span>
           <h2>WRITE TO A HUMAN.</h2>
-          <p>Questions about an order, a refund, a key that won&rsquo;t activate or a payment that looks stuck &mdash; email us. You are writing to Shorya, the developer who built Scarcity Clock.</p>
-          <p><a href="mailto:support@scarcityclock.com" data-support-email>support@scarcityclock.com</a></p>
+          <p>Questions about an order, a refund, a key that won&rsquo;t activate or a transfer that looks stuck &mdash; email us. Orders, payment details and license keys are all handled over email by Shorya, the developer who built Scarcity Clock.</p>
+          <p><a href="mailto:shoryagaur2010@gmail.com" data-support-email>shoryagaur2010@gmail.com</a></p>
         </article>
         <article class="support-card">
           <span>INSTAGRAM &middot; QUICK QUESTIONS</span>
@@ -75,24 +75,24 @@
           <span>BEFORE YOU WRITE</span>
           <h2>HAVE THESE READY.</h2>
           <p>It cuts the back-and-forth to one email. Include:</p>
-          <p>1. Your order ID (looks like <code>ord_a1b2c3d4e5</code>) &middot; 2. the email you paid with &middot; 3. what happened, with a screenshot if you can.</p>
-          <p><strong>Never send your full license key, card number, UPI PIN or OTP</strong> &mdash; to us or anyone.</p>
+          <p>1. The email address you ordered with &middot; 2. your plan (Monthly, Yearly or Lifetime) &middot; 3. what happened, with a screenshot if you can.</p>
+          <p><strong>Never send your full license key, UPI PIN, OTP or bank password</strong> &mdash; to us or anyone. We will never ask for them.</p>
         </article>
       </div>
 
       <!-- ============================================================ RECOVER -->
       <section class="support-section" id="recover" aria-labelledby="recoverTitle">
         <h2 id="recoverTitle">LOST YOUR LICENSE KEY?</h2>
-        <p>Enter the email address you paid with and we&rsquo;ll look up your paid order and send the key straight back to that inbox. Keys are also shown on the success page the moment a payment clears, so check your screenshots or downloads too.</p>
+        <p>Your license key is emailed to the address you ordered with once payment clears. Enter that email below and we&rsquo;ll open a pre-filled recovery email &mdash; or write to us directly and we&rsquo;ll resend your key to the same address. Check your spam folder too.</p>
         <div class="recover-panel panel">
           <form id="recoverForm" novalidate autocomplete="off">
             <div class="field">
-              <label for="recoverEmail">EMAIL YOU PAID WITH</label>
+              <label for="recoverEmail">EMAIL YOU ORDERED WITH</label>
               <div class="recover-row">
                 <input class="input" id="recoverEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" placeholder="you@example.com" required aria-describedby="recoverHelp">
-                <button class="btn btn-primary" type="submit" id="recoverBtn">RESEND MY KEY</button>
+                <button class="btn btn-primary" type="submit" id="recoverBtn">OPEN EMAIL APP</button>
               </div>
-              <p class="field-msg" id="recoverHelp">For privacy we only email keys to the address on the order. Nothing is ever sent to a different address.</p>
+              <p class="field-msg" id="recoverHelp">Your email app opens with a pre-filled message. We only send keys to the address used on the order &mdash; nothing is ever sent to a different address.</p>
             </div>
           </form>
           <div id="recoverMsg" aria-live="polite" style="margin-top:16px"></div>
@@ -102,7 +102,7 @@
       <!-- =========================================================== ACTIVATE -->
       <section class="support-section" id="activate" aria-labelledby="activateTitle">
         <h2 id="activateTitle">ACTIVATE YOUR PRO KEY.</h2>
-        <p>Activation is offline and takes about ten seconds. No account, no login and no internet connection required &mdash; the app checks the key&rsquo;s signature on your own PC.</p>
+        <p>Activation is offline and takes about ten seconds. No account, no login and no internet connection required &mdash; the app checks the key&rsquo;s signature on your own PC. (Separately, the app quietly checks the official update feed for signed updates after launch and every six hours.)</p>
         <div class="steps-mini">
           <div class="next-step">
             <span>01 &middot; OPEN SCARCITY CLOCK</span>
@@ -126,7 +126,7 @@
         </div>
 
         <div class="callout">
-          <p><strong>Key not activating?</strong> Check that you copied the entire key &mdash; three parts separated by dots, no spaces or line breaks &mdash; and that your Windows clock is set correctly. If it still fails, use the recovery form above or <a href="mailto:support@scarcityclock.com" data-support-email>support@scarcityclock.com</a> with your order ID.</p>
+          <p><strong>Key not activating?</strong> Check that you copied the entire key &mdash; three parts separated by dots, no spaces or line breaks &mdash; and that your Windows clock is set correctly. If it still fails, use the recovery form above or <a href="mailto:shoryagaur2010@gmail.com" data-support-email>shoryagaur2010@gmail.com</a> from the email you ordered with.</p>
         </div>
       </section>
 
@@ -137,19 +137,19 @@
           <article class="support-card">
             <span>REFUNDS</span>
             <h2>7-DAY WINDOW.</h2>
-            <p>If Scarcity Clock isn&rsquo;t working out, write to us within 7 days of purchase from the email you paid with and we&rsquo;ll make it right.</p>
+            <p>If Scarcity Clock isn&rsquo;t working out, write to us within 7 days of payment from the email you ordered with and we&rsquo;ll make it right.</p>
             <p><a href="/refunds">Read the Refund Policy &rarr;</a></p>
           </article>
           <article class="support-card">
             <span>PAYMENTS</span>
             <h2>ONE-TIME ONLY.</h2>
-            <p>Monthly, Yearly and Lifetime are single payments. Nothing is saved, nothing auto-renews and there is no subscription to cancel.</p>
+            <p>Send your order, get our reply by email, then pay by UPI or bank transfer. Monthly, Yearly and Lifetime are single payments &mdash; nothing is saved, nothing auto-renews and there is no subscription to cancel.</p>
             <p><a href="/#faq">Read the FAQ &rarr;</a></p>
           </article>
           <article class="support-card">
             <span>DOWNLOADS</span>
             <h2>RE-GRAB THE APP.</h2>
-            <p>Installer and portable builds for Windows 10 and 11 (64-bit) live on the home page, with SHA-256 hashes for verification.</p>
+            <p>Installer and portable builds for Windows 10 and 11 (64-bit) live on the home page, with SHA-256 hashes for verification. Already installed? The app downloads and verifies signed updates itself (About &rarr; App updates).</p>
             <p><a href="/#download">Go to downloads &rarr;</a></p>
           </article>
         </div>
@@ -160,7 +160,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-bottom" style="border-top:0">
-        <span>&copy; <span data-year>2026</span> Shorya Gaur &middot; Scarcity Clock <span data-version>v1.2.2</span></span>
+        <span>&copy; <span data-year>2026</span> Shorya Gaur &middot; Scarcity Clock <span data-version>v1.3.0</span></span>
         <span><a href="/terms" style="color:inherit">Terms</a> &middot; <a href="/privacy" style="color:inherit">Privacy</a> &middot; <a href="/refunds" style="color:inherit">Refunds</a> &middot; <a href="/support" style="color:inherit">Support</a></span>
       </div>
     </div>

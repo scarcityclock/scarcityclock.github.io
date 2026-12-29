@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Checkout — Scarcity Clock PRO</title>
-  <meta name="description" content="Buy Scarcity Clock PRO. One-time payment, no auto-renewal. Secure checkout via Razorpay.">
+  <title>Order PRO — Scarcity Clock</title>
+  <meta name="description" content="Order Scarcity Clock PRO by email. Send your details, pay by UPI or bank transfer after our email reply, and get your license key by email. One-time payment, no auto-renewal.">
   <meta name="theme-color" content="#08070b">
-  <link rel="canonical" href="https://shoryagaur.github.io/checkout">
+  <link rel="canonical" href="https://scarcityclock.github.io/checkout">
   <meta name="robots" content="noindex, follow">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/logo-32.png" type="image/png" sizes="32x32">
@@ -44,15 +44,17 @@
   <main id="main">
     <div class="store-shell">
       <div class="checkout-head">
-        <span class="eyebrow"><i></i>SECURE CHECKOUT &middot; ONE-TIME PAYMENT</span>
-        <h1>LOCK IN PRO.</h1>
-        <p class="lead">Choose your term, tell us where to send your license key, and pay once. No account is created, no card is stored, and nothing auto-renews.</p>
+        <span class="eyebrow" id="ckEyebrow"><i></i>ORDER PRO &middot; ONE-TIME PAYMENT</span>
+        <h1 id="ckHeadline">ORDER PRO.</h1>
+        <p class="lead" id="ckLead">Pick your term and send your order. We reply by email with the exact total and UPI or bank transfer details &mdash; your license key arrives by email once payment clears. One-time payment, no account, nothing auto-renews.</p>
       </div>
 
       <div id="checkoutNotice" hidden></div>
 
       <div class="checkout-grid" id="checkoutGrid">
         <form class="form-panel panel" id="checkoutForm" novalidate>
+          <input type="checkbox" name="botcheck" id="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
           <div class="form-block">
             <span class="block-label"><i>1</i> CHOOSE YOUR PLAN</span>
             <div class="term-opts" id="termOpts" role="radiogroup" aria-label="Plan term">
@@ -102,11 +104,19 @@
             <div class="field">
               <label for="ckEmail">EMAIL ADDRESS</label>
               <input class="input" id="ckEmail" name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com" inputmode="email" required>
-              <p class="field-msg" id="ckEmailMsg">Used to email your license key and for order recovery. Never shared or sold.</p>
+              <p class="field-msg" id="ckEmailMsg">Used to reply to your order and deliver your license key. Never shared or sold.</p>
             </div>
           </div>
 
-          <div class="form-block">
+          <div class="form-block" id="noteBlock">
+            <span class="block-label"><i>3</i> COUPON CODE OR NOTE <span class="sr-only">(optional)</span></span>
+            <div class="field">
+              <textarea class="input" id="ckNote" name="note" rows="3" maxlength="600" placeholder="Have a coupon code or a question? Write it here." aria-label="Coupon code or note"></textarea>
+              <p class="field-msg" id="ckNoteMsg">Optional. Mention a coupon code or anything we should know about your order.</p>
+            </div>
+          </div>
+
+          <div class="form-block" id="couponBlock" hidden>
             <span class="block-label"><i>3</i> COUPON CODE <span class="sr-only">(optional)</span></span>
             <div class="coupon-row" id="couponRow">
               <input class="input" id="ckCoupon" name="coupon" type="text" maxlength="24" placeholder="HAVE A CODE?" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Coupon code">
@@ -123,7 +133,7 @@
         <aside class="summary-panel panel" aria-label="Order summary">
           <div class="summary-head">
             <h2>ORDER SUMMARY</h2>
-            <span class="summary-mode" id="summaryMode">SECURE</span>
+            <span class="summary-mode is-lead" id="summaryMode">EMAIL ORDER</span>
           </div>
           <div class="sum-line">
             <span>Scarcity Clock PRO <small id="sumTermNote">Yearly &middot; 365 days</small></span>
@@ -133,25 +143,44 @@
             <span>Coupon <span id="sumCouponCode"></span></span>
             <b id="sumDiscount">&minus;&#8377;0</b>
           </div>
-          <div class="sum-total"><span>TOTAL TODAY</span><b id="sumTotal">&#8377;499</b></div>
-          <p class="sum-note" id="sumNote">ONE-TIME PAYMENT &middot; NOTHING AUTO-RENEWS</p>
+          <div class="sum-total"><span>TOTAL</span><b id="sumTotal">&#8377;499</b></div>
+          <p class="sum-note" id="sumNote">ONE-TIME TOTAL &middot; PAYMENT ARRANGED BY EMAIL</p>
           <div id="checkoutMsg" aria-live="polite"></div>
-          <button class="btn btn-primary btn-lg btn-block" type="submit" form="checkoutForm" id="payBtn">PAY <span id="payBtnAmount">&#8377;499</span> &amp; GET PRO <span class="arr" aria-hidden="true">&rarr;</span></button>
-          <p class="pay-note" id="payNote" data-pay-note>Secured by Razorpay &middot; UPI, cards, netbanking &amp; wallets</p>
-          <ul class="sum-trust">
+          <button class="btn btn-primary btn-lg btn-block" type="submit" form="checkoutForm" id="payBtn">SEND ORDER REQUEST <span class="arr" aria-hidden="true">&rarr;</span></button>
+          <p class="pay-note" id="payNote" data-pay-note>No payment is taken on this page. We reply by email with the total and UPI or bank transfer details.</p>
+          <p class="lead-fallback" id="mailtoFallback">Prefer your own email app? <a href="mailto:shoryagaur2010@gmail.com" id="mailtoDirect">Email your order instead</a></p>
+          <ul class="sum-trust" id="sumTrustLead">
+            <li>Your order lands in our inbox &mdash; check your email for our reply</li>
+            <li>Pay by UPI or bank transfer only after we confirm the total</li>
+            <li>License key delivered by email &middot; works offline, no login</li>
+          </ul>
+          <ul class="sum-trust" id="sumTrustPay" hidden>
             <li>License key shown instantly after payment</li>
             <li>Works offline &mdash; verified on your PC, no login</li>
             <li>7-day refund window if it doesn&rsquo;t work for you</li>
           </ul>
         </aside>
       </div>
+
+      <section class="order-success panel" id="orderSuccess" hidden aria-live="polite">
+        <span class="status-kicker" id="orderSuccessEyebrow"><i></i>ORDER REQUEST SENT</span>
+        <h2 class="status-title" id="orderSuccessTitle">CHECK YOUR INBOX.</h2>
+        <p class="status-lead" id="orderSuccessText"></p>
+        <div class="order-recap" id="orderRecap"></div>
+        <div class="status-actions success-actions">
+          <a class="btn btn-primary btn-lg" id="orderSuccessMailto" href="#" hidden>OPEN EMAIL APP TO SEND ORDER <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <button class="btn btn-ghost btn-lg" type="button" id="orderSuccessCopy">COPY ORDER DETAILS</button>
+          <button class="btn btn-ghost btn-lg" type="button" id="orderAgain">START ANOTHER ORDER</button>
+        </div>
+        <p class="pay-note" id="orderSuccessNote"></p>
+      </section>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-bottom" style="border-top:0">
-        <span>&copy; <span data-year>2026</span> Shorya Gaur &middot; Scarcity Clock <span data-version>v1.2.2</span></span>
+        <span>&copy; <span data-year>2026</span> Shorya Gaur &middot; Scarcity Clock <span data-version>v1.3.0</span></span>
         <span><a href="/terms" style="color:inherit">Terms</a> &middot; <a href="/privacy" style="color:inherit">Privacy</a> &middot; <a href="/refunds" style="color:inherit">Refunds</a> &middot; <a href="/support" style="color:inherit">Support</a></span>
       </div>
     </div>

@@ -96,7 +96,7 @@
     /* environment banner (sandbox / test / paused) */
     var bar = $('#envBar');
     if (bar) {
-      if (config.mode && config.mode !== 'live' && config.banner) {
+      if (config.mode && config.mode !== 'live' && config.mode !== 'lead' && config.banner) {
         var tags = { mock: 'SANDBOX MODE', test: 'TEST MODE', paused: 'CHECKOUT PAUSED', off: 'CHECKOUT OFF' };
         bar.className = 'envbar is-' + config.mode;
         bar.textContent = '';
@@ -311,7 +311,7 @@
     $$('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
     $$('[data-support-email]').forEach(function (el) {
       if (el.tagName === 'A') {
-        var addr = el.getAttribute('data-support-email') || 'support@scarcityclock.com';
+        var addr = el.getAttribute('data-support-email') || 'shoryagaur2010@gmail.com';
         el.textContent = addr;
         el.setAttribute('href', 'mailto:' + addr);
       }
