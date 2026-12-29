@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /checkout
+Disallow: /mock-pay
+Disallow: /success
+
+Sitemap: https://scarcityclock.com/sitemap.xml
