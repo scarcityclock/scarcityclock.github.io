@@ -6,4 +6,4 @@ Disallow: /checkout
 Disallow: /mock-pay
 Disallow: /success
 
-Sitemap: https://scarcityclock.com/sitemap.xml
+Sitemap: https://shoryagaur.github.io/sitemap.xml
