@@ -641,6 +641,67 @@
           </article>
         </div>
 
+        <!-- Trust panel: explain the Windows SmartScreen warning honestly -->
+        <div class="trust-panel" id="windows-warning" aria-labelledby="trustTitle">
+          <div class="trust-head">
+            <span class="eyebrow"><i></i>BEFORE YOU PANIC</span>
+            <h3 class="display" id="trustTitle">WINDOWS SAYS <span class="trust-blue-word">&ldquo;UNRECOGNIZED APP&rdquo;</span>?<br>THAT&rsquo;S THE BLUE BOX. NOT A VIRUS.</h3>
+            <p class="trust-lead">Scarcity Clock is built on one rule: <b>it never lies to you.</b> The countdown doesn&rsquo;t flatter you, the alarm doesn&rsquo;t whisper, and we won&rsquo;t hide the Windows warning either. Here is exactly what you will see, what it means, and how to check us before you click anything.</p>
+          </div>
+
+          <div class="trust-grid">
+            <ol class="trust-steps">
+              <li class="trust-step is-blue">
+                <span class="trust-step-num">01</span>
+                <div>
+                  <h4><span class="trust-dot dot-blue" aria-hidden="true"></span>WINDOWS SHOWS A BLUE BOX</h4>
+                  <p>&ldquo;Windows protected your PC &mdash; Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.&rdquo; Publisher: <b>Unknown publisher</b>.</p>
+                </div>
+              </li>
+              <li class="trust-step is-amber">
+                <span class="trust-step-num">02</span>
+                <div>
+                  <h4><span class="trust-dot dot-amber" aria-hidden="true"></span>WHY IT APPEARS</h4>
+                  <p>Because Scarcity Clock is new and not yet signed with a paid code-signing certificate. SmartScreen asks that question about <b>every</b> new unsigned app &mdash; it has no reputation for this file yet. It is a &ldquo;who is this?&rdquo; check, not a virus detection: no threat was found and nothing was quarantined.</p>
+                </div>
+              </li>
+              <li class="trust-step is-green">
+                <span class="trust-step-num">03</span>
+                <div>
+                  <h4><span class="trust-dot dot-green" aria-hidden="true"></span>CLICK MORE INFO &rarr; RUN ANYWAY</h4>
+                  <p>In the blue box, click <b>More info</b>, check the file name matches <b>ScarcityClock-Setup-1.4.0.exe</b>, then click <b>Run anyway</b>. Windows remembers your choice for this file, and the installer opens normally.</p>
+                </div>
+              </li>
+              <li class="trust-step is-hot">
+                <span class="trust-step-num">04</span>
+                <div>
+                  <h4><span class="trust-dot dot-hot" aria-hidden="true"></span>CHECK THE HASH. THEN OWN IT.</h4>
+                  <p>Compare the SHA-256 hash on this page with the file you downloaded using <b>Get-FileHash .\ScarcityClock-Setup-1.4.0.exe -Algorithm SHA256</b> in PowerShell. An exact match means the file is byte-for-byte the one published on our GitHub release. After install, every update is signed and verified automatically.</p>
+                </div>
+              </li>
+            </ol>
+
+            <aside class="trust-side">
+              <div class="trust-code">
+                <h4>THE COLOUR CODE</h4>
+                <div class="trust-color is-blue"><span>BLUE</span><p><b>Windows is asking a question.</b> Unrecognized app, unknown publisher. Normal for a new unsigned release.</p></div>
+                <div class="trust-color is-amber"><span>AMBER</span><p><b>Pause and verify.</b> Check the SHA-256 hash above or on the GitHub release. The two values should be identical.</p></div>
+                <div class="trust-color is-green"><span>GREEN</span><p><b>You&rsquo;re clear.</b> Hash matches and file name matches &mdash; click More info &rarr; Run anyway and start your first session.</p></div>
+                <div class="trust-color is-red"><span>RED</span><p><b>Different warning?</b> If Windows Defender names a specific threat or your browser blocks the download, stop and email <a href="mailto:shoryagaur2010@gmail.com">shoryagaur2010@gmail.com</a>. Do not continue.</p></div>
+              </div>
+              <blockquote class="trust-quote">
+                <p>&ldquo;We don&rsquo;t ask you to trust a green tick we didn&rsquo;t earn. We show you the warning, tell you why it&rsquo;s there, and hand you a hash to check.&rdquo;</p>
+                <cite>Scarcity Clock &middot; built in India by Shorya Gaur</cite>
+              </blockquote>
+              <ul class="trust-never">
+                <li>We will <b>never</b> ask you to switch off Windows Defender or SmartScreen.</li>
+                <li>We will <b>never</b> ask for a UPI PIN, OTP, card number or password.</li>
+                <li>We will <b>never</b> send a download link from anywhere except <b>scarcityclock.github.io</b>.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+
         <div class="dl-notes">
           <div class="dl-note">
             <h4>SYSTEM REQUIREMENTS</h4>
@@ -670,6 +731,13 @@
             <summary>HOW HARD IS IT TO SET UP?<span class="faq-icon" aria-hidden="true"></span></summary>
             <div class="faq-a">
               <p>Three big steps on first launch: <strong>test the alarm</strong> so you hear it at full volume, <strong>lock the lecture</strong> playing in your browser, then <strong>pick a deadline and press START FOCUS</strong>. After that the FOCUS page is one big countdown. The alarm arms itself and cannot be muted or switched off &mdash; the only exits are playing your lecture again or spending a panic break.</p>
+            </div>
+          </details>
+          <details class="faq-item" id="faq-windows-warning">
+            <summary>WHY DOES WINDOWS SHOW A WARNING WHEN I INSTALL IT?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-a">
+              <p>You may see a <b>blue SmartScreen box</b>: &ldquo;Windows protected your PC &mdash; unrecognized app&rdquo; with &ldquo;Unknown publisher&rdquo;. That appears because Scarcity Clock is a new app that isn&rsquo;t signed with a paid code-signing certificate yet &mdash; it is not a virus detection. Click <b>More info</b> &rarr; <b>Run anyway</b>, and optionally verify the SHA-256 hash shown in the <a href="/#download">download section</a> or on the GitHub release.</p>
+              <p>If you ever see a <b>different</b> warning that names a specific threat, stop and email <a href="mailto:shoryagaur2010@gmail.com">shoryagaur2010@gmail.com</a>. We never ask you to disable Defender or SmartScreen.</p>
             </div>
           </details>
           <details class="faq-item">
