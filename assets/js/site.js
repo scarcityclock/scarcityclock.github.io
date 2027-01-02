@@ -77,6 +77,33 @@
     });
   }
 
+  /* ---------------------------------------------------------------- analytics */
+
+  var analyticsLoaded = false;
+
+  // GoatCounter: cookieless, no banner, no visitor login. Loads only when the
+  // built config carries an account code (so local dev / store mode stays quiet).
+  function initAnalytics(config) {
+    if (analyticsLoaded) return;
+    var analytics = config && config.analytics;
+    var code = analytics && analytics.goatcounter ? String(analytics.goatcounter).trim() : '';
+    if (!code || !/^[a-z0-9][a-z0-9-]*$/i.test(code)) return;
+    analyticsLoaded = true;
+    var labels = { installer: 'Download click: Installer', portable: 'Download click: Portable' };
+    $$('a[data-dl]').forEach(function (link) {
+      var id = link.getAttribute('data-dl');
+      if (!id) return;
+      link.setAttribute('data-goatcounter-click', 'download-' + id + '-click');
+      link.setAttribute('data-goatcounter-title', labels[id] || ('Download click: ' + id));
+    });
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://gc.zgo.at/count.js';
+    script.setAttribute('data-goatcounter', 'https://' + code + '.goatcounter.com/count');
+    if (analytics.allowLocal) script.setAttribute('data-goatcounter-settings', '{"allow_local":true}');
+    document.head.appendChild(script);
+  }
+
   /* ------------------------------------------------------------ site config */
 
   var configPromise = null;
@@ -164,6 +191,9 @@
       }
     });
     $$('[data-dl-version]').forEach(function (el) { el.textContent = 'v' + config.version; });
+
+    /* privacy-friendly visit + download-click counting */
+    initAnalytics(config);
 
     /* support contact + Instagram */
     $$('[data-support-email]').forEach(function (el) {

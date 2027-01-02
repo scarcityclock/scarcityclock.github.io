@@ -81,5 +81,8 @@
     "replyWindow": "48 hours"
   },
   "instagram": "scarcityclock",
-  "serverTime": 1798701822268
+  "analytics": {
+    "goatcounter": "scarcityclock"
+  },
+  "serverTime": 1798883053002
 }
